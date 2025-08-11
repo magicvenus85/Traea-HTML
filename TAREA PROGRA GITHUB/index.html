@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roles ARIA: banner, article, feed</title>
+  <style>
+    /* Fondo con imagen centrada y fija */
+    body {
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+      margin: 0;
+      background: url("imagen1.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      position: relative;
+    }
+    
+    /* Capa verde translúcida sobre el fondo para mejor contraste del texto */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 80, 0, 0.65);
+      z-index: -1;
+    }
+
+    header, main, footer {
+      padding: 1rem;
+    }
+    
+    /* Encabezado global (rol banner) */
+    header {
+      background: rgba(0, 128, 0, 0.85);
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-bottom: 4px solid #00ff80;
+    }
+
+    header img {
+      border-radius: 50%;
+      border: 2px solid #00ff80;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      margin: 0;
+    }
+
+    /* Estilo para enlaces del menú de navegación */
+    header nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    header nav a:hover {
+      background: #00ff80;
+      color: #003300;
+    }
+
+    /* Estilo general para tarjetas (article y feed items) */
+    .card {
+      background: rgba(0, 100, 0, 0.85);
+      border: 1px solid #00ff80;
+      border-radius: 8px;
+      padding: 1rem;
+      margin: 0.75rem 0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 12px rgba(0, 255, 128, 0.4);
+    }
+
+    .card h2, .card h3 {
+      color: #0e9753;
+      margin-top: 0;
+    }
+
+    .card p {
+      margin: 0.5rem 0;
+    }
+    
+    /* Botones de acción */
+    button, a.button {
+      background: #00ff80;
+      color: #003300;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover, a.button:hover {
+      background: #00cc66;
+    }
+    
+    /* Contenedor del feed */
+    .feed {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .feed h2 {
+      color: #0da358;
+      border-bottom: 2px solid #00ff80;
+      padding-bottom: 0.25rem;
+    }
+    
+    /* Pie de página */
+    footer {
+      background: rgba(0, 128, 0, 0.85);
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+      border-top: 4px solid #09753f;
+    }
+
+    /* Estilo para enlace de salto de contenido (accesibilidad) */
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+    }
+
+    .skip:focus {
+      left: 1rem;
+      top: 1rem;
+      background: #fff;
+      color: #003300;
+      padding: 0.5rem 0.75rem;
+      border: 2px solid #09964f;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Rol "banner": encabezado global del sitio, visible en todas las páginas -->
+  <header>
+    <!-- Enlace oculto que permite saltar al contenido principal (mejora accesibilidad con teclado) -->
+    <a class="skip" href="#main">Saltar al contenido principal</a>
+    <!-- Logo del sitio -->
+    <img src="logo.png" alt="Logo del sitio" width="48" height="48" />
+    <h1>Accesibilidad: Roles ARIA</h1>
+    <!-- Navegación global identificada con aria-label -->
+    <nav aria-label="Navegación global">
+      <a href="#feed">Feed</a> · <a href="#articulo-ejemplo">Artículo</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Rol "article": contenido que puede existir por sí solo -->
+    <article id="articulo-ejemplo" class="card" aria-labelledby="articulo-titulo" aria-describedby="articulo-resumen">
+      <h2 id="articulo-titulo">Cómo probé WAVE para revisar landmarks</h2>
+      <p id="articulo-resumen">WAVE me ayudó a comprobar el banner y los artículos como regiones navegables.</p>
+      <p>También verifiqué contrastes y etiquetas alternativas.</p>
+      <button type="button">Compartir</button>
+    </article>
+
+    <!-- Rol "feed": lista desplazable de artículos, cada uno enfocable -->
+    <section id="feed" class="feed" role="feed" aria-labelledby="feed-titulo" aria-busy="false">
+      <h2 id="feed-titulo">Novedades</h2>
+
+      <!-- Primer elemento del feed con posición y tamaño desconocido -->
+      <article class="card" tabindex="0"
+               aria-labelledby="post1-title"
+               aria-describedby="post1-desc"
+               aria-posinset="1" aria-setsize="-1">
+        <h3 id="post1-title">Post 1: Lanzamiento</h3>
+        <p id="post1-desc">Descripción corta del lanzamiento y enlaces de interés.</p>
+        <a href="#">Leer más</a>
+      </article>
+
+      <!-- Segundo elemento del feed -->
+      <article class="card" tabindex="-1"
+               aria-labelledby="post2-title"
+               aria-describedby="post2-desc"
+               aria-posinset="2" aria-setsize="-1">
+        <h3 id="post2-title">Post 2: Mejores prácticas</h3>
+        <p id="post2-desc">Consejos para navegar por artículos con teclado y lector de pantalla.</p>
+        <a href="#">Leer más</a>
+      </article>
+    </section>
+  </main>
+
+  <!-- Pie de página del sitio -->
+  <footer>
+    <small>Hecho por Mario Salamanca :P — Ciclo II/2025</small>
+  </footer>
+</body>
+</html>
